@@ -2,9 +2,6 @@ import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { 
-  Copy, 
-  Check, 
-  Printer, 
   RotateCcw, 
   FileCheck2, 
   Eye, 
@@ -29,27 +26,11 @@ export default function ReportView({
   onReset 
 }) {
   const [activeTab, setActiveTab] = useState('explanation'); // 'explanation' | 'chat'
-  const [copied, setCopied] = useState(false);
 
   const { explanation, extraction_method = 'direct' } = result || {};
 
-  const handleCopy = async () => {
-    if (!explanation) return;
-    try {
-      await navigator.clipboard.writeText(explanation);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch (err) {
-      console.error('Failed to copy: ', err);
-    }
-  };
-
-  const handlePrint = () => {
-    window.print();
-  };
-
   // Label formatting for extraction method
-  const methodLabel = extraction_method === 'ocr' ? 'OCR Engine (Tesseract)' : 'Direct PDF Parser';
+  const methodLabel = extraction_method === 'ocr' ? 'OCR Engine (Tesseract / Vision)' : 'Direct PDF Parser';
   const followUpCount = messages.filter((m) => !m.is_report_summary).length;
 
   return (
@@ -72,24 +53,6 @@ export default function ReportView({
 
         {/* Action Buttons */}
         <div className="report-action-buttons">
-          <button 
-            className="btn-secondary" 
-            onClick={handleCopy}
-            title="Copy explanation text"
-          >
-            {copied ? <Check size={16} color="var(--success)" /> : <Copy size={16} />}
-            <span>{copied ? 'Copied!' : 'Copy Text'}</span>
-          </button>
-
-          <button 
-            className="btn-secondary" 
-            onClick={handlePrint}
-            title="Print or Save as PDF"
-          >
-            <Printer size={16} />
-            <span>Print / PDF</span>
-          </button>
-
           <button 
             className="btn-primary" 
             onClick={onReset}
