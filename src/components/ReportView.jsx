@@ -94,13 +94,13 @@ export default function ReportView({
               remarkPlugins={[remarkGfm]}
               components={{
                 h2: ({ node, ...props }) => {
-                  const text = props.children?.toString() || '';
+                  const text = (props.children?.toString() || '').toLowerCase();
                   let icon = <FileSpreadsheet size={20} />;
-                  if (text.toLowerCase().includes('summary')) icon = <FileCheck2 size={20} />;
-                  if (text.toLowerCase().includes('finding')) icon = <ActivityIcon size={20} />;
-                  if (text.toLowerCase().includes('mean') || text.toLowerCase().includes('result')) icon = <HelpCircle size={20} />;
-                  if (text.toLowerCase().includes('discuss') || text.toLowerCase().includes('doctor')) icon = <Stethoscope size={20} />;
-                  if (text.toLowerCase().includes('note') || text.toLowerCase().includes('disclaimer')) icon = <AlertCircle size={20} />;
+                  if (text.includes('summary') || text.includes('overview')) icon = <FileCheck2 size={20} />;
+                  else if (text.includes('finding') || text.includes('result') || text.includes('breakdown') || text.includes('test')) icon = <ActivityIcon size={20} />;
+                  else if (text.includes('mean') || text.includes('detail')) icon = <HelpCircle size={20} />;
+                  else if (text.includes('discuss') || text.includes('doctor') || text.includes('question')) icon = <Stethoscope size={20} />;
+                  else if (text.includes('note') || text.includes('disclaimer')) icon = <AlertCircle size={20} />;
 
                   return (
                     <h2>

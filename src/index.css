@@ -862,9 +862,15 @@ button {
 
 .report-body h3 {
   font-size: 1.15rem;
-  margin-top: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.6rem;
   margin-bottom: 0.6rem;
-  color: var(--text-primary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--primary);
 }
 
 .report-body p {
@@ -888,12 +894,13 @@ button {
 }
 
 .report-body blockquote {
-  border-left: 4px solid var(--primary);
-  padding: 0.85rem 1.25rem;
-  background: var(--primary-light);
+  border-left: 4px solid var(--secondary);
+  padding: 1rem 1.25rem;
+  background: var(--secondary-light);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  margin: 1.25rem 0;
-  font-style: italic;
+  margin: 1.5rem 0;
+  font-style: normal;
+  color: var(--text-primary);
 }
 
 .report-body table {
